@@ -1,1 +1,35 @@
-# Titan-cloud--infrastructure.
+# Project TITAN — Cloud Infrastructure Engineering
+
+A practical, project-based learning repository documenting the journey toward Cloud Infrastructure Engineering.
+
+## Learning approach
+
+Training follows workplace-style infrastructure tasks: understand the requirement, investigate, explain the concepts, implement safely, validate the result and document the work.
+
+This repository contains learning notes and practical lab work. Exercises performed on a personal WSL environment are clearly distinguished from production experience.
+
+## Learning roadmap
+
+1. Linux administration
+2. Bash scripting and automation
+3. Python for cloud automation
+4. Azure infrastructure (primary cloud)
+5. Cloud security and identity
+6. Terraform and infrastructure as code
+7. Monitoring, reliability and troubleshooting
+8. Docker and Kubernetes operations
+9. AWS and GCP implementations
+10. FinOps and infrastructure optimisation
+
+## Learning notes
+
+- [01 — Linux Administration Fundamentals](docs/learning-notes/01-linux-fundamentals.md)
+- [02 — Bash Scripting and Automation](docs/learning-notes/02-bash-automation.md)
+
+## Lab environment
+
+Current Linux learning environment: Ubuntu 24.04.5 LTS on WSL 2, running on Windows 11.
+
+## Important
+
+Cloud resources can incur charges. Labs should prioritise local or free options, verify costs before provisioning, and include cleanup steps for billable resources.
