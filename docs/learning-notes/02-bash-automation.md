@@ -308,3 +308,185 @@ This is a learning script, not yet production-hardened. Before operational use:
 - [x] Combined monitoring and logging script.
 
 Next planned lesson: **Bash functions** — reusable command blocks, function calls, parameters, and return status versus printed output. Then continue to loops and scheduling, explaining each concept before exercises.
+
+
+## 11. Bash functions and parameters
+
+A function is a named, reusable block of shell commands. Defining a function does not execute its body; calling its name does.
+
+```bash
+greet() {
+    echo "Welcome to Project TITAN"
+}
+
+greet
+```
+
+The function name is `greet`. The commands between `{` and `}` form its body. The final `greet` line calls it.
+
+### Reusable server information functions
+
+```bash
+show_server_info() {
+    echo "=========================="
+    echo "TITAN SERVER INFORMATION"
+    echo "=========================="
+    hostname
+    whoami
+    uptime
+}
+
+show_disk_info() {
+    echo "========================="
+    echo "TITAN DISK INFORMATION"
+    echo "========================="
+    df -h /
+}
+
+show_server_info
+show_disk_info
+```
+
+### Function positional parameters
+
+Arguments supplied when calling a function are available through positional parameters:
+
+```bash
+show_server_info() {
+    SERVER_NAME="$1"
+    ENVIRONMENT="$2"
+    echo "Server Name: $SERVER_NAME"
+    echo "Environment: $ENVIRONMENT"
+}
+
+show_server_info "TITAN-LINUX-01" "Development"
+show_server_info "TITAN-LINUX-02" "Production"
+```
+
+- `$1` is the first argument supplied to the function.
+- `$2` is the second argument.
+- `SERVER_NAME="$1"` assigns the first argument's value to a named variable.
+- `ENVIRONMENT="$2"` assigns the second argument's value.
+- Quoting values protects spaces and special characters from unintended shell word splitting and pathname expansion.
+
+### Function exit status
+
+Bash functions can return an exit status with `return`. The status is conventionally 0 for success and non-zero for failure or another condition. Unlike a Python function return, Bash's `return` status is an integer exit status, not an arbitrary text value.
+
+```bash
+check_server() {
+    echo "Checking server..."
+    return 1
+}
+
+check_server
+echo "$?"
+```
+
+The function's status is available in `$?` immediately after the function call. Any subsequent command changes `$?`.
+
+A service-check example used during the lesson:
+
+```bash
+check_cron() {
+    echo "Checking Cron service..."
+    if systemctl is-active --quiet cron; then
+        echo "Cron service is running."
+        return 0
+    else
+        echo "Cron service is not running."
+        return 1
+    fi
+}
+
+check_cron
+echo "Function exit status: $?"
+```
+
+- `systemctl` is the systemd service manager command.
+- `is-active` checks whether the named unit is active.
+- `--quiet` suppresses normal status text; the command's exit status can be tested.
+- `return 0` and `return 1` communicate success/failure to the caller.
+
+The lab confirmed systemd was PID 1 and the Cron service was active. The service status output also showed that Cron was enabled, meaning configured to start automatically, which is distinct from whether it is active right now.
+
+## 12. Cron scheduling
+
+Cron is a time-based job scheduler. The Cron daemon checks scheduled entries and launches commands when their schedule matches. A crontab is a user's scheduled-job table.
+
+Useful distinction:
+- Cron schedules and launches tasks.
+- systemd/systemctl manages services.
+- journalctl reads systemd journal logs.
+
+### Inspect and edit a user's crontab
+
+```bash
+crontab -l
+crontab -e
+```
+
+- `crontab -l` lists the current user's scheduled jobs.
+- `crontab -e` opens the current user's crontab for editing.
+- “no crontab for shakir” means that user has no personal crontab entries; it does not mean the Cron service is absent.
+
+### Five-field schedule format
+
+```text
+minute hour day-of-month month day-of-week command
+```
+
+Example:
+
+```text
+0 2 * * * /path/to/script
+```
+
+This schedules the command at 02:00 every day. The five schedule fields specify minute, hour, day of month, month and day of week. An asterisk means every allowed value for that field.
+
+### Controlled one-minute test
+
+A temporary test entry was added:
+
+```bash
+* * * * * /bin/date >> /home/shakir/titan/logs/cron_test.log 2>&1
+```
+
+Interpretation:
+- Five asterisks schedule the command every minute.
+- `/bin/date` prints a timestamp.
+- `>>` appends standard output to the log file.
+- `2>&1` redirects standard error (file descriptor 2) to the same destination as standard output (file descriptor 1).
+
+Linux standard file descriptors:
+- `0`: standard input.
+- `1`: standard output.
+- `2`: standard error.
+
+The ampersand in `2>&1` indicates that `1` is a file descriptor, not a filename. Redirections are processed left to right. For example, `command > output.log 2>&1` sends both output streams to the file. The order can change the result.
+
+The lab verified repeated timestamp entries in `~/titan/logs/cron_test.log` and matching journal records showing Cron launching the command. The temporary crontab entry was then removed and `crontab -l` confirmed no active personal test entry remained. The log file was retained as lab evidence.
+
+### Cron operational notes
+
+- Cron commands run with a limited environment; use absolute paths for commands and files where practical.
+- Verify permissions and the execution account.
+- Redirect output deliberately and inspect logs.
+- Consider timezone and daylight-saving behaviour for scheduled jobs.
+- Avoid leaving temporary test jobs installed.
+- Test scripts manually before scheduling them.
+- A Cron service can be active while its process is sleeping between scheduled work.
+
+## Progress checklist
+
+- [x] Variables and command substitution.
+- [x] Exit codes and conditional logic.
+- [x] Disk monitoring with text extraction.
+- [x] Logging and timestamps.
+- [x] Reusable functions.
+- [x] Function positional parameters.
+- [x] Function exit status and service check.
+- [x] Cron schedule syntax and a controlled scheduled-job test.
+- [x] Verify Cron execution in journal logs and remove the temporary job.
+
+Next Bash topics: loops, input validation, robust error handling, logging improvements and production-minded script structure.
