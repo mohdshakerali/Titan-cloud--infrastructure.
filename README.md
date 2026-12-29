@@ -24,7 +24,11 @@ This repository contains learning notes and practical lab work. Exercises perfor
 ## Learning notes
 
 - [01 — Linux Administration Fundamentals](docs/learning-notes/01-linux-fundamentals.md)
-- [02 — Bash Scripting and Automation](docs/learning-notes/02-bash-automation.md)
+- [02 — Bash Scripting and Automation (overview)](docs/learning-notes/02-bash-automation.md)
+- [03 — Bash Functions, Parameters and Return Status](docs/learning-notes/03-bash-functions-and-parameters.md)
+- [04 — Cron Job Scheduling and Automation](docs/learning-notes/04-cron-job-scheduling.md)
+- [05 — Linux Log Investigation with journalctl](docs/learning-notes/05-linux-log-management-journalctl.md)
+- [06 — Linux Process Management and Signals](docs/learning-notes/06-linux-process-management.md)
 
 ## Lab environment
 
