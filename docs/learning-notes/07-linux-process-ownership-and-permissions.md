@@ -16,7 +16,7 @@ Inspect the current identity:
 
 ```bash
 id
-` ```
+```
 
 The output includes:
 - `uid`: the current user's UID and username.
@@ -31,7 +31,7 @@ Inspect account and group records:
 getent passwd appuser
 getent group appuser
 getent group shakir
-` ```
+```
 
 A user's primary group is recorded in the user's account entry. It may not appear in the explicit supplementary-member list shown by `getent group`.
 
@@ -43,13 +43,13 @@ Inspect PID 1:
 
 ```bash
 ps -p 1 -o pid,ppid,user,cmd
-` ```
+```
 
 Inspect the current Bash process:
 
 ```bash
 ps -p $$ -o pid,ppid,user,cmd
-` ```
+```
 
 - `-p` selects the process ID.
 - `$$` is expanded by Bash to the current shell's PID.
@@ -65,13 +65,13 @@ Use:
 ```bash
 ls -l /path/to/file
 ls -ld /path/to/directory
-` ```
+```
 
 Example:
 
 ```text
 -rwxr-xr-- 1 appuser users 1200 Jan 2 10:00 example.sh
-` ```
+```
 
 The first character indicates the object type (`-` regular file, `d` directory). The next nine characters are permission bits in three groups:
 
@@ -105,7 +105,7 @@ A user generally needs execute permission on every parent directory in a path to
 
 ```bash
 namei -l /home/shakir/titan/ownership-lab
-` ```
+```
 
 In the lab, changing ownership of a directory under `/home/shakir` did not make it accessible to another account because that account lacked traversal permission on the parent `/home/shakir`. A separate application directory under `/opt` was used to demonstrate service-account access without opening the user's home directory.
 
@@ -118,7 +118,7 @@ chmod u+x script.sh
 chmod g-w file.txt
 chmod g=rw file.txt
 chmod o+x directory
-` ```
+```
 
 - `chmod`: change mode/permissions.
 - `u`, `g`, `o`: owner, group and others.
@@ -153,7 +153,7 @@ Examples:
 chmod 640 file.txt
 chmod 755 directory
 chmod 744 script.sh
-` ```
+```
 
 | Mode | Owner | Group | Others |
 |---|---|---|---|
@@ -169,19 +169,19 @@ Change both owner and group:
 
 ```bash
 sudo chown appuser:appuser /opt/titan-app
-` ```
+```
 
 Change only the group:
 
 ```bash
 sudo chgrp users /opt/titan-app/app-test.txt
-` ```
+```
 
 Change ownership recursively:
 
 ```bash
 sudo chown -R appuser:appuser /opt/titan-app
-` ```
+```
 
 - `chown`: change file owner and optionally group.
 - `chgrp`: change group ownership.
@@ -193,7 +193,7 @@ The lab created a system account and group named `appuser` using:
 
 ```bash
 sudo adduser --system --group appuser
-` ```
+```
 
 A service-style directory at `/opt/titan-app` was assigned to `appuser:appuser`. A process run as appuser could create a file there. A recursive ownership change was practised on this dedicated lab directory.
 
@@ -206,7 +206,7 @@ The lab used:
 ```bash
 sudo -u appuser touch /opt/titan-app/app-test.txt
 sudo -u appuser /opt/titan-app/test-script.sh
-` ```
+```
 
 - `sudo`: invoke a command with authorised privileges.
 - `-u appuser`: run the specified command as appuser.
@@ -223,7 +223,7 @@ The lab started harmless `sleep` processes under shakir and appuser, then inspec
 
 ```bash
 ps -C sleep -o pid,user,uid,cmd
-` ```
+```
 
 - `-C sleep`: select processes by command name.
 - `-o`: select columns.
@@ -236,7 +236,7 @@ An attempt by shakir to terminate appuser's process was denied with “Operation
 
 ```bash
 sudo kill -15 <PID>
-` ```
+```
 
 Replace `<PID>` with the verified process ID. Prefer SIGTERM (15) to request graceful termination. Verify the PID, owner and command before sending a signal; never guess a PID.
 
@@ -248,7 +248,7 @@ Inspect it:
 
 ```bash
 umask
-` ```
+```
 
 The lab's umask was `0022`.
 
@@ -274,13 +274,13 @@ Inspect the system password utility:
 
 ```bash
 ls -l /usr/bin/passwd
-` ```
+```
 
 The lab output was:
 
 ```text
 -rwsr-xr-x 1 root root 63640 Dec 16 18:32 /usr/bin/passwd
-` ```
+```
 
 The `s` in the owner's execute position indicates SUID is enabled and the owner execute bit is set. Because the file owner is root, the program can perform the privileged operations it is designed to perform. The program still applies its own rules; SUID does not give the caller an unrestricted root shell.
 
@@ -295,7 +295,7 @@ A SUID inventory was viewed with:
 
 ```bash
 find /usr/bin -perm -4000 -type f
-` ```
+```
 
 - `find /usr/bin`: search below `/usr/bin`.
 - `-perm -4000`: match files that have all permission bits specified by `4000` set; the leading hyphen means all specified bits must be present.
