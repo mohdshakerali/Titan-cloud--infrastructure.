@@ -29,6 +29,7 @@ This repository contains learning notes and practical lab work. Exercises perfor
 - [04 — Cron Job Scheduling and Automation](docs/learning-notes/04-cron-job-scheduling.md)
 - [05 — Linux Log Investigation with journalctl](docs/learning-notes/05-linux-log-management-journalctl.md)
 - [06 — Linux Process Management and Signals](docs/learning-notes/06-linux-process-management.md)
+- [07 — Linux Process Ownership and Permissions](docs/learning-notes/07-linux-process-ownership-and-permissions.md)
 
 ## Lab environment
 
