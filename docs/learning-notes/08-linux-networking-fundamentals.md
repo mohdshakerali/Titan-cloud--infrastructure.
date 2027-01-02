@@ -35,7 +35,7 @@ Useful inspection commands for the later VM lab:
 ```bash
 ip link show
 ip -br link
-` ```
+```
 
 ## 3. IPv4 addressing
 
@@ -43,7 +43,7 @@ An IPv4 address is 32 bits, conventionally written as four decimal octets separa
 
 ```text
 192.168.10.25
-` ```
+```
 
 Each octet represents 8 bits and ranges from 0 to 255. An IP address is interpreted together with its subnet prefix to determine the network portion and host portion.
 
@@ -99,7 +99,7 @@ IPv6 uses 128-bit addresses, written in hexadecimal groups separated by colons. 
 
 ```text
 2001:db8:1234:1::10
-` ```
+```
 
 Important IPv6 address types:
 - `::1`: loopback.
@@ -121,7 +121,7 @@ A common IPv4 default route looks like:
 
 ```text
 default via 192.168.10.1 dev eth0
-` ```
+```
 
 This means packets for destinations without a more specific route are sent to next-hop gateway `192.168.10.1` through interface `eth0`.
 
@@ -130,7 +130,7 @@ Linux inspection commands:
 ```bash
 ip route
 ip route get 8.8.8.8
-` ```
+```
 
 A route lookup can show the interface, source address and next hop Linux would use for a destination. A default gateway is not necessarily the same thing as a DNS server.
 
@@ -156,7 +156,7 @@ getent hosts example.com
 resolvectl status
 nslookup example.com
 dig example.com
-` ```
+```
 
 DNS resolution can fail even when IP connectivity works. Conversely, successful DNS resolution does not prove that the destination application is reachable.
 
@@ -213,7 +213,7 @@ Useful client test:
 
 ```bash
 curl -I https://example.com
-` ```
+```
 
 This requests response headers. A successful HTTP response demonstrates that the request reached an HTTP-speaking endpoint and received a response; it does not by itself validate every network path or application function.
 
@@ -278,7 +278,7 @@ ss -tulpen
 curl -v https://<hostname>
 traceroute <destination-ip>
 tracepath <destination-ip>
-` ```
+```
 
 Notes:
 - Some commands (for example `dig`, `traceroute` or `tracepath`) may need to be installed in the VM.
